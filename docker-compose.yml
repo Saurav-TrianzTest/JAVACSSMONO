@@ -1,0 +1,33 @@
+version: "3.9"
+
+# =============================================================================
+# docker-compose.yml — dashboard-app (Spring Boot 3.2.5 / Java 17)
+# Contains ONLY the application service.
+# External services (databases, caches, queues) are provided separately
+# and referenced via environment variables.
+# =============================================================================
+
+services:
+  dashboard-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: dashboard-app:latest
+    container_name: dashboard-app
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      TZ: UTC
+      JAVA_OPTS: >-
+        -XX:+UseContainerSupport
+        -XX:MaxRAMPercentage=75.0
+        -Xms256m
+        -Xmx512m
+    restart: unless-stopped
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge

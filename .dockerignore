@@ -1,29 +1,34 @@
 # =============================================================================
-# .dockerignore — Exclude development and non-production artefacts from the
-# Docker build context sent to the daemon.
-#
-# Addresses cz-css-1006: Development CSS Files in Production Container
-# Dev CSS files (styles.dev.css, debug.css, test styles) must NOT be included
-# in the production container image to avoid bloating the image size and
-# exposing debug styling information in Kubernetes (EKS) deployments.
+# .dockerignore — Exclude non-production artefacts from the Docker build
+# context for the dashboard-app Spring Boot / Java 17 application.
 # =============================================================================
 
 # -----------------------------------------------------------------------------
-# Development CSS files — cz-css-1006
-# Exclude all development, debug, and test CSS files from the build context
-# so they are never copied into any stage of the multi-stage Docker build.
+# Maven wrapper files — NEVER used inside Docker (system mvn is used instead)
 # -----------------------------------------------------------------------------
-assets/styles/styles.dev.css
-assets/styles/debug.css
-assets/styles/test*.css
-**/*.dev.css
-**/*.debug.css
-**/*.test.css
+mvnw
+mvnw.cmd
+.mvn/
+
+# -----------------------------------------------------------------------------
+# Gradle wrapper files (not applicable here, but excluded for safety)
+# -----------------------------------------------------------------------------
+gradlew
+gradlew.bat
+gradle/wrapper/
+
+# -----------------------------------------------------------------------------
+# Build output (produced inside the container build stage)
+# -----------------------------------------------------------------------------
+target/
+build/
+out/
+dist/
 
 # -----------------------------------------------------------------------------
 # Version control
 # -----------------------------------------------------------------------------
-.git
+.git/
 .gitignore
 .gitattributes
 
@@ -39,30 +44,6 @@ assets/styles/test*.css
 Thumbs.db
 
 # -----------------------------------------------------------------------------
-# Build output (not needed in build context; produced inside the container)
-# -----------------------------------------------------------------------------
-target/
-dist/
-build/
-out/
-
-# -----------------------------------------------------------------------------
-# Node / npm artefacts (re-installed inside the build stage)
-# -----------------------------------------------------------------------------
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# -----------------------------------------------------------------------------
-# Test artefacts
-# -----------------------------------------------------------------------------
-src/test/
-**/*.test.js
-**/*.spec.js
-coverage/
-
-# -----------------------------------------------------------------------------
 # Documentation
 # -----------------------------------------------------------------------------
 README.md
@@ -70,8 +51,32 @@ docs/
 *.md
 
 # -----------------------------------------------------------------------------
-# CI / CD configuration (not needed inside the image)
+# CI / CD configuration
 # -----------------------------------------------------------------------------
 .github/
 .gitlab-ci.yml
 Jenkinsfile
+
+# -----------------------------------------------------------------------------
+# Node / frontend artefacts (not needed for Java build)
+# -----------------------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+frontend/
+assets/styles/styles.dev.css
+assets/styles/debug.css
+**/*.dev.css
+**/*.debug.css
+**/*.test.css
+
+# -----------------------------------------------------------------------------
+# Scripts (not needed inside the image)
+# -----------------------------------------------------------------------------
+scripts/
+
+# -----------------------------------------------------------------------------
+# Kubernetes manifests (not needed inside the image)
+# -----------------------------------------------------------------------------
+kubernetes/
