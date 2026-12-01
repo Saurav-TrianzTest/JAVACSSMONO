@@ -1,0 +1,77 @@
+# =============================================================================
+# .dockerignore — Exclude development and non-production artefacts from the
+# Docker build context sent to the daemon.
+#
+# Addresses cz-css-1006: Development CSS Files in Production Container
+# Dev CSS files (styles.dev.css, debug.css, test styles) must NOT be included
+# in the production container image to avoid bloating the image size and
+# exposing debug styling information in Kubernetes (EKS) deployments.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Development CSS files — cz-css-1006
+# Exclude all development, debug, and test CSS files from the build context
+# so they are never copied into any stage of the multi-stage Docker build.
+# -----------------------------------------------------------------------------
+assets/styles/styles.dev.css
+assets/styles/debug.css
+assets/styles/test*.css
+**/*.dev.css
+**/*.debug.css
+**/*.test.css
+
+# -----------------------------------------------------------------------------
+# Version control
+# -----------------------------------------------------------------------------
+.git
+.gitignore
+.gitattributes
+
+# -----------------------------------------------------------------------------
+# IDE / editor artefacts
+# -----------------------------------------------------------------------------
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+Thumbs.db
+
+# -----------------------------------------------------------------------------
+# Build output (not needed in build context; produced inside the container)
+# -----------------------------------------------------------------------------
+target/
+dist/
+build/
+out/
+
+# -----------------------------------------------------------------------------
+# Node / npm artefacts (re-installed inside the build stage)
+# -----------------------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# -----------------------------------------------------------------------------
+# Test artefacts
+# -----------------------------------------------------------------------------
+src/test/
+**/*.test.js
+**/*.spec.js
+coverage/
+
+# -----------------------------------------------------------------------------
+# Documentation
+# -----------------------------------------------------------------------------
+README.md
+docs/
+*.md
+
+# -----------------------------------------------------------------------------
+# CI / CD configuration (not needed inside the image)
+# -----------------------------------------------------------------------------
+.github/
+.gitlab-ci.yml
+Jenkinsfile
